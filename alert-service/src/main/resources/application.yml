@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: alert-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:signalx}
+    password: ${RABBITMQ_PASSWORD:signalx123}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 3
+          initial-interval: 1s
+          max-interval: 10s
+          multiplier: 2
+          stateless: true
+
+server:
+  port: 8082
