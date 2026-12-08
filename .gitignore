@@ -18,3 +18,21 @@ target/
 
 # Logs
 *.log
+
+# Frontend generated files
+**/node_modules/
+**/dist/
+
+# Java build output
+**/target/
+**/*.class
+**/*.jar
+
+# Python generated files
+**/__pycache__/
+*.pyc
+
+# OS files
+Thumbs.db
+
+!**/.mvn/wrapper/maven-wrapper.jar

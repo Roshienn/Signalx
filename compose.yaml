@@ -43,9 +43,9 @@ services:
     environment:
       JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET to a Base64-encoded key}"
       ALERT_SERVICE_URL: http://alert-service:8082
-      INCIDENT_SERVICE_URL: "${INCIDENT_SERVICE_URL:-http://incident-service:8081}"
+      INCIDENT_SERVICE_URL: "${INCIDENT_SERVICE_URL:-http://host.docker.internal:8081}"
     ports:
-      - "8080:8080"
+      - "8083:8080"
     depends_on:
       - alert-service
     restart: unless-stopped
